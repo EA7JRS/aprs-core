@@ -34,9 +34,11 @@ int geo_bearing_e5(int32_t la1, int32_t lo1, int32_t la2, int32_t lo2)
 }
 void geo_locator(int32_t lat_e5, int32_t lon_e5, int chars, char *t)
 {
-	uint32_t lo = (uint32_t)(lon_e5 + 18000000), la = (uint32_t)(lat_e5 + 9000000);	// 1e-5 degrees from 180 W, 90 S
-	if (lo >= 36000000) lo = 35999999;
-	if (la >= 18000000) la = 17999999;
+	if (lat_e5 < -9000000) lat_e5 = -9000000;		// a pole is an end: the latitude stops there
+	if (lat_e5 > 8999999) lat_e5 = 8999999;
+	int32_t e = lon_e5 % 36000000 + 18000000;		// 180 is not: 180 E is 180 W, the longitude goes round (IARU: AJ00AA)
+	uint32_t lo = (uint32_t)(e < 0 ? e + 36000000 : e >= 36000000 ? e - 36000000 : e);	// 1e-5 degrees from 180 W
+	uint32_t la = (uint32_t)(lat_e5 + 9000000);		// and from 90 S
 	t[0] = (char)('A' + lo / 2000000); t[1] = (char)('A' + la / 1000000);
 	t[2] = (char)('0' + lo % 2000000 / 200000); t[3] = (char)('0' + la % 1000000 / 100000);
 	if (chars >= 6) { t[4] = (char)('a' + lo % 200000 * 24 / 200000); t[5] = (char)('a' + la % 100000 * 24 / 100000); }
