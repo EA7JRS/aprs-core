@@ -7,4 +7,6 @@ Sembrado (PR #1): parser/formateador APRS y capa AX.25/FX.25/IL2P.
 - `ax25.c/.h`, `fx25.c/.h`, `il2p.c/.h`, `rs8.c/.h` — AX.25 UI, FX.25 e IL2P (Reed-Solomon).
 - `mini.c/.h` — memoria/cadenas para *freestanding* (no se enlaza en el test de host, que usa libc).
 
-Pendiente de sembrar: DSP/filtros, CW, CAT, S-meter, geodesia/WMM, astro.
+Sembrado (PR #2): **CW** (`cwkeyer` iámbico A/B, peso, ACS) y **DSP/filtros** (`adsp`: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, SSB/AM, `dvmem` de rascar) con sus tests.
+
+Pendiente de sembrar: CAT, S-meter, geodesia/WMM, astro.
