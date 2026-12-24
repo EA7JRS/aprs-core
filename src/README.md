@@ -1,3 +1,10 @@
-# src/ — núcleo C de referencia
-Módulos portables (sin dependencias de placa): APRS, DSP/filtros, CW, CAT, S-meter, geodesia/WMM, astro.
-Se siembran factorizando los módulos ya probados del DM-32/WAVE-X+ (device-neutral), con su copyright, como primer PR.
+# src/ — núcleo C de referencia (fuente única)
+
+Módulos portables, sin dependencias de placa, **copiados tal cual del DM-32/WAVE-X+** (misma grafía y comportamiento, mismo `Copyright (C) 2026 Manuel - EA7JRS`). Autoridad del ecosistema: los firmwares C los compilan por submódulo; app (Kotlin) y sat-aprs (TypeScript) validan su port contra `../vectors`.
+
+Sembrado (PR #1): parser/formateador APRS y capa AX.25/FX.25/IL2P.
+- `aprs_fmt.c/.h` — APRS: Mic-E (estado/emergencia, grafía APRS 1.0.1), PHG/PHGR/DFS, `!DAO!`, telemetría base-91, objetos/ítems, terceros, meteo, mensajes/boletines.
+- `ax25.c/.h`, `fx25.c/.h`, `il2p.c/.h`, `rs8.c/.h` — AX.25 UI, FX.25 e IL2P (Reed-Solomon).
+- `mini.c/.h` — memoria/cadenas para *freestanding* (no se enlaza en el test de host, que usa libc).
+
+Pendiente de sembrar: DSP/filtros, CW, CAT, S-meter, geodesia/WMM, astro.
