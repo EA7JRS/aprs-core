@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include <ctype.h>
 #include "../src/geo.h"
 double m_sin(double x) { return sin(x); } double m_cos(double x) { return cos(x); } double m_sqrt(double x) { return sqrt(x); }
 double m_atan2(double y, double x) { return atan2(y, x); } double m_asin(double x) { return asin(x); }
@@ -13,6 +14,27 @@ double m_fmod(double x, double y) { double r = fmod(x, y); return r < 0 ? r + y 
 static int checks, fails;
 #define NEAR(v, want, tol, what) do { checks++; double _v = (v); if (fabs(_v - (want)) > (tol)) { fails++; printf("FAIL %s: %.5f, want %.5f\n", what, _v, (double)(want)); } } while (0)
 #define CHECK(c, what) do { checks++; if (!(c)) { fails++; printf("FAIL %s\n", what); } } while (0)
+
+// The IARU's mandatory test cases (VHF Handbook 20.2.7) and our own edges: the file every implementation runs
+static int same(const char *a, const char *b)		// upper and lower case are the same locator
+{
+	while (*a && toupper((unsigned char)*a) == toupper((unsigned char)*b)) { a++; b++; }
+	return !*a && !*b;
+}
+static void locator_vectors(const char *path)
+{
+	char line[256], name[64], want[16], got[9]; double lat, lon; int n = 0;
+	FILE *f = fopen(path, "r");
+	CHECK(f, "vectors/locator.csv opens (run from the repo's root)");
+	if (!f) return;
+	while (fgets(line, sizeof line, f)) {
+		if (line[0] == '#' || sscanf(line, "%63[^,],%lf,%lf,%15[A-Za-z0-9]", name, &lat, &lon, want) != 4) continue;
+		geo_locator((int32_t)lround(lat * 1e5), (int32_t)lround(lon * 1e5), 6, got);
+		CHECK(same(got, want), name); n++;
+	}
+	fclose(f);
+	CHECK(n == 9, "all the locator vectors read");
+}
 
 int main(void)
 {
@@ -35,6 +57,7 @@ int main(void)
 	char t[9];
 	geo_locator(3662000, -635000, 6, t); CHECK(!strcmp(t, "IM66to"), "locator Rota");
 	geo_locator(4071280, -7400600, 8, t); CHECK(!strcmp(t, "FN20xr91"), "locator New York, 8"); geo_locator(4071280, -7400600, 4, t); CHECK(!strcmp(t, "FN20"), "locator, 4");
+	locator_vectors("vectors/locator.csv");
 	// the sun's altitude, against PyEphem (pressure 0, no refraction)
 	NEAR(geo_sun_alt(2461386.0180556, 36.62, -6.36), 30.333, 0.3, "sun Rota noon");
 	NEAR(geo_sun_alt(2461386.2201389, 36.62, -6.36), -2.108, 0.3, "sun Rota sunset");
