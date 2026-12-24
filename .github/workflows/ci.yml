@@ -5,5 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: SelfTest de conformidad (parser APRS)
+      - name: Pruebas y vectores
         run: make test
+      - name: Memoria, desbordamientos y tramas dañadas
+        run: make seguro
+      - name: Enlace en un ARM sin biblioteca de C
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy gcc-arm-none-eabi
+          make enlace

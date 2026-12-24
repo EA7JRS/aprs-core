@@ -7,9 +7,11 @@
 #include <math.h>
 #include <ctype.h>
 #include "../src/geo.h"
+#ifndef GEO_FMATH		// (defined: with src/fmath.c, as the radios link it)
 double m_sin(double x) { return sin(x); } double m_cos(double x) { return cos(x); } double m_sqrt(double x) { return sqrt(x); }
 double m_atan2(double y, double x) { return atan2(y, x); } double m_asin(double x) { return asin(x); }
 double m_fmod(double x, double y) { double r = fmod(x, y); return r < 0 ? r + y : r; }
+#endif
 
 static int checks, fails;
 #define NEAR(v, want, tol, what) do { checks++; double _v = (v); if (fabs(_v - (want)) > (tol)) { fails++; printf("FAIL %s: %.5f, want %.5f\n", what, _v, (double)(want)); } } while (0)

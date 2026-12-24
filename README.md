@@ -1,22 +1,25 @@
 # aprs-core · núcleo único del ecosistema APRS LoRa+
 
-Implementación **C de referencia, portable y sin hardware** de la lógica común a todos los equipos de EA7JRS (tracker, iGate, DM-32/WAVE-X+, app Android, S.A.T.-APRS+, RT-880G). **Fuente única de verdad**: los firmwares en C la usan por submódulo; la app (Kotlin) y sat-aprs (TypeScript) portan su lógica y la validan contra **los mismos vectores de prueba** de este repo.
+Implementación **C de referencia, portable y sin hardware** de la lógica común a todos los equipos de EA7JRS (tracker, iGate, DM-32/WAVE-X+, app Android, S.A.T.-APRS+, RT-880G). Los módulos son los mismos ficheros que lleva WAVE-X+; hoy se copian, ningún firmware usa todavía este repositorio como submódulo. La app (Kotlin) y sat-aprs (TypeScript) tienen su propia versión, y los **vectores de prueba** de este repositorio son lo que las hace iguales.
 
 Objetivo: que un mismo paquete/senal se decodifique **idéntico en todos los equipos**, sin divergencias.
 
 ## Qué contiene
 - **APRS** (normas APRS 1.0.1/1.1/1.2): Mic-E con estado/emergencia (grafía de norma), PHG/PHGR/DFS, `!DAO!`, telemetría base-91, objetos/ítems, terceros, AX.25/KISS, reglas (New-N, dedup, boletines).
 - **Filtros/DSP**: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, blanker.
-- **CW**: keyer iámbico A/B + decodificador.
-- **CAT**: motor `rc_cat` (Icom CI-V, Yaesu texto/5 bytes, Kenwood/Elecraft, Hamlib).
-- **S-meter** (escala IARU de color), geodesia/WMM, astro/propagación.
+- **CW**: manipulador iámbico A/B, vertical y con ACS.
+- **Geodesia**: distancia, rumbo, localizador, declinación WMM2025 y altura del Sol.
+
+Pendiente de traer: decodificador de CW, CAT (`rc_cat`, del rotor), S-meter y astronomía.
 
 ## Conformidad
-Cada implementación del ecosistema ejecuta `vectors/` en su CI; un cambio no está hecho hasta pasar en los cinco. Ver `docs/CONFORMANCE.md`.
+La regla es que cada implementación ejecute `vectors/` en su CI y que un cambio no esté hecho hasta pasar en todas. Qué ejecuta hoy cada una está en `docs/CONFORMANCE.md`.
 
 ## Uso
 ```
-make test   # compila src/ y ejecuta el SelfTest contra vectors/
+make test     # compila src/ y ejecuta las pruebas y los vectores
+make seguro   # lo mismo con vigilancia de memoria y desbordamientos, más tramas dañadas al azar, con char con y sin signo
+make enlace   # todos los módulos enlazan en un ARM sin biblioteca de C (necesita arm-none-eabi-gcc)
 ```
 
 GPL-3.0-or-later. `Copyright (C) 2026 Manuel - EA7JRS`.
