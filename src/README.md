@@ -9,4 +9,6 @@ Sembrado (PR #1): parser/formateador APRS y capa AX.25/FX.25/IL2P.
 
 Sembrado (PR #2): **CW** (`cwkeyer` iámbico A/B, peso, ACS) y **DSP/filtros** (`adsp`: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, SSB/AM, `dvmem` de rascar) con sus tests.
 
-Pendiente de sembrar: CAT, S-meter, geodesia/WMM, astro.
+Sembrado (PR #3): **geodesia/WMM** (`geo`: distancia/rumbo haversine, locator Maidenhead, declinación WMM2025, altura solar).
+
+Pendiente de sembrar: CAT (del rotor), S-meter, astro (Celnav/Ephem, hoy en la app/plotter).
