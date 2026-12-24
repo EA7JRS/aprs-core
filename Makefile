@@ -9,6 +9,8 @@ test: | build
 	./build/cwkeyer_test
 	$(CC) $(CFLAGS) -o build/adsp_test test/adsp_test.c src/adsp.c -lm
 	./build/adsp_test
+	$(CC) $(CFLAGS) -o build/geo_test test/geo_test.c src/geo.c -lm
+	./build/geo_test
 build:
 	mkdir -p build
 .PHONY: test
