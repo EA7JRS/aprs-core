@@ -22,8 +22,8 @@
 |---|---|
 | aprs-core | sí |
 | wx3in1 (`wx3cfg`) | PR abierto |
-| S.A.T.-APRS+ | PR abierto |
-| App Android | PR abierto |
-| iGate | PR abierto; compila el mismo `aprs_rules.c` |
+| S.A.T.-APRS+ | PR abierto (`server/aprsReglas.ts`; lleva además la copia de `wx3cfg`) |
+| App Android | PR abierto (`AprsRules.kt`: passcode y consejo de ruta) |
+| iGate | PR abierto; compila el mismo `aprs_rules.c` (acceso a APRS-IS y nodo digipeater). Su WebUI sigue con su comprobación en JavaScript |
 | Tracker | **no**: la comprobación de su WebUI (`cfgRules`) y la copia de la app (`ConfigCheck`) siguen con sus reglas, que dan por buenas `RELAY` y `WIDE2-0` |
 | WAVE-X+, RT-880G | no comprueban rutas todavía |
