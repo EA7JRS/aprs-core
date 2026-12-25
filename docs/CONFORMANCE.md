@@ -13,6 +13,6 @@
 | App Android | sí | sí, salvo ambigüedad y capacidad de mensajería |
 | S.A.T.-APRS+ | sí | sí, salvo los campos meteorológicos, ambigüedad y capacidad de mensajería |
 | Tracker | sí | sí |
-| Display | sí | falta |
+| Display | sí | no hace falta: recibe del tracker las tramas ya leídas |
 
 (Los «sí» de `aprs.tsv` cuentan con los PR de diciembre de 2026 de cada repositorio.)
