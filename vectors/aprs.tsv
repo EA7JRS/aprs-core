@@ -4,7 +4,7 @@
 # comprueban las que aparecen. En los textos, "_" es un espacio. "-" es "sin dato".
 # type: pos object item mice msg ack rej bulletin status wx telem other
 # lat, lon: grados (tolerancia 0,00002). course: grados. speed, wind, gust: km/h (tolerancia 1). alt: metros (tolerancia 1).
-# temp: grados C (0,1). press: hPa (0,1). rain: mm en la ultima hora (0,1). tseq, ta1: numero y primer canal de telemetria.
+# temp: grados C (0,1). press: hPa (0,1). rain: mm en la ultima hora (0,1). phgkm: alcance del PHG en km (1). tseq, ta1: numero y primer canal de telemetria.
 Posición simple	APRS	!4903.50N/07201.75W-Test	type=pos lat=49.05833 lon=-72.02917 sym=/- text=Test
 Posición con mensajería, S y E	APRS	=3352.00S/15112.00E-	type=pos lat=-33.86667 lon=151.20000 msgcap=1
 Posición con hora	APRS	@092345z4903.50N/07201.75W>088/036	type=pos lat=49.05833 course=88 speed=67 msgcap=1
@@ -18,6 +18,16 @@ Altitud y telemetría tras un comentario largo	APRS	!4903.50N/07201.75W-xxxxxxxx
 Comprimida con rumbo y velocidad	APRS	=/5L!!<*e7>7P[	lat=49.50000 lon=-72.75000 course=88 speed=67
 Comprimida con altitud	APRS	=/5L!!<*e7OS]S	lat=49.50000 alt=3049
 Comprimida sin cs	APRS	=/5L!!<*e7> sT	lat=49.50000 course=- speed=-
+PHG de cuatro cifras	APRS	=3352.00S/15112.00E#PHG5132Digi	phgkm=13 text=Digi
+PHG con separador	APRS	=3352.00S/15112.00E#PHG5132/Digi	phgkm=13 text=Digi
+PHG y altitud	APRS	=3352.00S/15112.00E#PHG5132/A=001234Digi	phgkm=13 alt=376 text=Digi
+PHGR: tasa en cifra	APRS	=3352.00S/15112.00E#PHG51324/Digi	phgkm=13 text=Digi
+PHGR: tasa en letra	APRS	=3352.00S/15112.00E#PHG5132C/Digi	phgkm=13 text=Digi
+PHGR, separador y altitud	APRS	=3352.00S/15112.00E#PHG51324//A=001234Digi	phgkm=13 alt=376 text=Digi
+PHGR y altitud con una sola barra	APRS	=3352.00S/15112.00E#PHG51324/A=001234Digi	phgkm=13 alt=376 text=Digi
+PHG y texto que empieza por cifra: sin barra no hay tasa	APRS	=3352.00S/15112.00E#PHG51324Digi	phgkm=13 text=4Digi
+PHG y texto que empieza por cifra y espacio	APRS	=3352.00S/15112.00E#PHG51322 m band	phgkm=13 text=2_m_band
+PHG con altura mayor que 9	APRS	=3352.00S/15112.00E#PHG5:32/Digi	text=Digi
 Objeto vivo	APRS	;LEADER   *092345z4903.50N/07201.75W>088/036	type=object name=LEADER killed=0 course=88
 Objeto borrado	APRS	;LEADER   _092345z4903.50N/07201.75W>	type=object name=LEADER killed=1
 Ítem	APRS	)AID #2!4903.50N/07201.75WA	type=item name=AID_#2 sym=/A

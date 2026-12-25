@@ -9,7 +9,9 @@
 | Equipo | `locator.csv` | `aprs.tsv` |
 |---|---|---|
 | aprs-core | sí | sí |
-| WAVE-X+ | sí | con el PR de esta misma revisión |
-| App Android | sí | falta |
-| S.A.T.-APRS+ | sí | falta |
+| WAVE-X+ | sí | sí |
+| App Android | sí | sí, salvo ambigüedad y capacidad de mensajería |
+| S.A.T.-APRS+ | sí | sí, salvo los campos meteorológicos, ambigüedad y capacidad de mensajería |
 | Tracker, Display | sí | falta |
+
+(Los «sí» de `aprs.tsv` cuentan con los PR de diciembre de 2026 de cada repositorio.)

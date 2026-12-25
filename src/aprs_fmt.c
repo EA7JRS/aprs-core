@@ -151,7 +151,9 @@ static void after_pos(aprs_pkt_t *p, const char *s, int n, int plain)
 		double mi = fsqrt(2.0 * ht * fsqrt(pw / 10.0 * g100[s[5] - '0'] / 200.0));
 		p->phg_km = (int16_t)(mi < 12000 ? mi * 1.609 + 0.5 : 20000);	// (half the Earth round at most)
 		s += 7; n -= 7;
-		if (n > 0 && s[0] >= '0' && s[0] <= 'Z' && (n == 1 || s[1] == '/' || s[1] == ' ')) { s++; n--; }	// PHGR: the beacon rate
+		// PHGR (aprs.org/aprs12/probes.txt): a beacon rate, 0..9 or A..Z, and only with the "/" that marks it; without it, it is text
+		if (n > 1 && (isdig(s[0]) || (s[0] >= 'A' && s[0] <= 'Z')) && s[1] == '/') { s++; n--; }
+		if (n > 0 && s[0] == '/' && !(n > 2 && s[1] == 'A' && s[2] == '=')) { s++; n--; }	// the separator (not that of /A=)
 	} else if (plain && n >= 7 && (!memcmp(s, "RNG", 3) || !memcmp(s, "DFS", 3))) {
 		if (s[0] == 'R') { int v; if (num(s + 3, 4, &v)) p->phg_km = (int16_t)(v * 1609 / 1000); }	// RNGrrrr: miles
 		s += 7; n -= 7;

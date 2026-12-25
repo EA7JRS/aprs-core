@@ -61,6 +61,7 @@ static int one(const char *k, const char *want, const aprs_pkt_t *p)
 	if (!strcmp(k, "temp")) return number(want, p->wx_temp / 10.0, p->wx_temp != APRS_NOTEMP, 0.1);
 	if (!strcmp(k, "press")) return number(want, p->wx_press / 10.0, p->wx_press >= 0, 0.1);
 	if (!strcmp(k, "rain")) return number(want, p->wx_rain / 10.0, p->wx_rain >= 0, 0.1);
+	if (!strcmp(k, "phgkm")) return number(want, p->phg_km, p->phg_km > 0, 1);
 	if (!strcmp(k, "tseq")) return number(want, p->tl_seq, p->telem > 0, 0);
 	if (!strcmp(k, "ta1")) return number(want, p->tl_a[0], p->telem > 0, 0);
 	return -1;
