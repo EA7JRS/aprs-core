@@ -12,4 +12,6 @@ Sembrado (PR #2): **CW** (`cwkeyer` iámbico A/B, peso, ACS) y **DSP/filtros** (
 
 Sembrado (PR #3): **geodesia/WMM** (`geo`: distancia/rumbo haversine, locator Maidenhead, declinación WMM2025, altura solar).
 
+**Decodificador de CW** (`cwdec`): Morse de 5 a 40 WPM con tono de 300 a 1000 Hz, y modo `cwdec_nav` para el ident de VOR / ILS (1020 ± 50 Hz, confirmado por repetición). Es la excepción a «copiado tal cual»: en WAVE-X+ el mismo código vive dentro de `src/analog.c` (2.1.15), así que un cambio se lleva a mano de uno a otro. La app y sat-aprs tienen todavía su propio decodificador, sin vectores comunes.
+
 Pendiente de sembrar: CAT (del rotor), S-meter, astro (Celnav/Ephem, hoy en la app/plotter).
