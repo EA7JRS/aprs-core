@@ -6,6 +6,7 @@ Objetivo: que un mismo paquete/senal se decodifique **idéntico en todos los equ
 
 ## Qué contiene
 - **APRS** (normas APRS 1.0.1/1.1/1.2): Mic-E con estado/emergencia (grafía de norma), PHG/PHGR/DFS, `!DAO!`, telemetría base-91, objetos/ítems, terceros, AX.25/KISS, reglas (New-N, dedup, boletines).
+- **Reglas de configuración** (`aprs_rules`): passcode de APRS-IS, si un indicativo vale y qué pide una ruta de digipeaters (paradigma New-N), con un límite de saltos para VHF y otro para LoRa.
 - **Filtros/DSP**: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, blanker.
 - **CW**: manipulador iámbico A/B, vertical y con ACS; decodificador de Morse (5 a 40 WPM) y del ident de VOR / ILS.
 - **Geodesia**: distancia, rumbo, localizador, declinación WMM2025 y altura del Sol.

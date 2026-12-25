@@ -16,3 +16,14 @@
 | Display | sí | no hace falta: recibe del tracker las tramas ya leídas |
 
 (Los «sí» de `aprs.tsv` cuentan con los PR de diciembre de 2026 de cada repositorio.)
+
+## `rules.tsv`: passcode, indicativo y ruta
+| Equipo | Estado |
+|---|---|
+| aprs-core | sí |
+| wx3in1 (`wx3cfg`) | PR abierto |
+| S.A.T.-APRS+ | PR abierto |
+| App Android | PR abierto |
+| iGate | PR abierto; compila el mismo `aprs_rules.c` |
+| Tracker | **no**: la comprobación de su WebUI (`cfgRules`) y la copia de la app (`ConfigCheck`) siguen con sus reglas, que dan por buenas `RELAY` y `WIDE2-0` |
+| WAVE-X+, RT-880G | no comprueban rutas todavía |
