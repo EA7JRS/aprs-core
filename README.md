@@ -7,10 +7,10 @@ Objetivo: que un mismo paquete/senal se decodifique **idéntico en todos los equ
 ## Qué contiene
 - **APRS** (normas APRS 1.0.1/1.1/1.2): Mic-E con estado/emergencia (grafía de norma), PHG/PHGR/DFS, `!DAO!`, telemetría base-91, objetos/ítems, terceros, AX.25/KISS, reglas (New-N, dedup, boletines).
 - **Filtros/DSP**: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, blanker.
-- **CW**: manipulador iámbico A/B, vertical y con ACS.
+- **CW**: manipulador iámbico A/B, vertical y con ACS; decodificador de Morse (5 a 40 WPM) y del ident de VOR / ILS.
 - **Geodesia**: distancia, rumbo, localizador, declinación WMM2025 y altura del Sol.
 
-Pendiente de traer: decodificador de CW, CAT (`rc_cat`, del rotor), S-meter y astronomía.
+Pendiente de traer: CAT (`rc_cat`, del rotor), S-meter y astronomía.
 
 ## Conformidad
 La regla es que cada implementación ejecute `vectors/` en su CI y que un cambio no esté hecho hasta pasar en todas. Qué ejecuta hoy cada una está en `docs/CONFORMANCE.md`.
