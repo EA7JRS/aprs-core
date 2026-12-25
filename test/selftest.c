@@ -54,7 +54,7 @@ int main(void) {
 	CHECK(parse("APRS", "EA7ZZZ", "!4903.50N/07201.75W-|\"A&N|", &p) && p.telem >= 1 && p.tl_seq == 123 && p.tl_a[0] == 500,
 	      "tele: n=%d seq=%d a0=%d", p.telem, p.tl_seq, p.tl_a[0]);
 
-	// PHG (data extension) fuera del comentario. (PHGR de 5 dígitos SIN separador: cuestión de conformidad abierta, ver vectors/README.md)
+	// PHG (data extension) fuera del comentario. (PHGR: vectors/aprs.tsv)
 	CHECK(parse("APRS", "EA7ZZZ", "=3352.00S/15112.00E#PHG5132Digi", &p) && !strcmp(p.text, "Digi"), "phg text: '%s'", p.text);
 
 	// Altitud /A= en pies -> metros
