@@ -27,3 +27,19 @@
 | iGate | sí; compila el mismo `aprs_rules.c` (acceso a APRS-IS y nodo digipeater). Su WebUI sigue con su comprobación en JavaScript |
 | Tracker | **no**: la comprobación de su WebUI (`cfgRules`) y la copia de la app (`ConfigCheck`) siguen con sus reglas, que dan por buenas `RELAY` y `WIDE2-0` |
 | WAVE-X+, RT-880G | no comprueban rutas todavía |
+
+## IL2P: nivel de corrección al emitir
+Desde diciembre de 2026 se emite en el **nivel 1** («max FEC», el que Dire Wolf usa de fábrica): 16 bytes de control por bloque, que corrigen 8 bytes erróneos; el nivel 0 pone de 2 a 8 según el tamaño. Todos **leen los dos niveles** desde antes (la cabecera dice cuál), así que un equipo sin actualizar entiende a uno actualizado. Con 200 tramas y ruido: en AFSK 1200, de 80 a 166 leídas; en FSK 9600, de 82 a 174. Cuesta de 8 a 14 bytes más por trama.
+
+| Equipo | Emite en el nivel 1 | Lee los dos |
+|---|---|---|
+| aprs-core | sí (`IL2P_TX_MAXFEC`) | sí |
+| WAVE-X+, RT-880G | con su copia de `il2p.c` | sí |
+| Tracker, iGate | sí (`IL2P::TX_MAX_FEC`; mismos bytes que Dire Wolf en 12 tramas) | sí |
+| App Android | no emite IL2P | sí |
+| S.A.T.-APRS+ | lo que tenga Dire Wolf (`IL2PTX`, de fábrica el nivel 1) | sí |
+
+(Los «sí» cuentan con los PR de diciembre de 2026 de cada repositorio.)
+
+## Arreglo de bits de AX.25
+`ax25.c` prueba a arreglar uno o dos bits de una trama con el CRC mal. Si el demodulador dice lo seguro que fue cada tono (`ax25_rx_bitq`), solo prueba los dudosos: un tono, o dos. Con bits sin calidad (`ax25_rx_bit`) prueba todos, uno o dos seguidos. En FSK (G3RUH) no se usa (`nofix`). Es el de WAVE-X+ 2.1.24; la RT-880G lo lleva en sus copias.
