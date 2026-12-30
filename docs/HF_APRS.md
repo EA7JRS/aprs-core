@@ -28,9 +28,9 @@ el **centro** y el dial se calcula (`hf_aprs_dial_hz`).
 
 | Banda | Centro RF (kHz) | Dial USB 1600/1800 (kHz) | Baud | Estado |
 |---|---|---|---|---|
-| 40 m | 7034,3 | 7032,6 | 300 | Establecido (redes regionales) |
+| 40 m | 7049,3 | 7047,6 | 300 | Establecido (sobre todo Europa, junto al RPR) |
 | **30 m** | **10149,3** | **10147,6** | 300 | **Canal principal de HF APRS** |
-| 20 m | 14098,3 | 14096,6 | 300 | Establecido (algunos iGates usan 14.103) |
+| 20 m | 14101,3 | 14099,6 | 300 | Establecido (dial 14.0996 USB = **14.103 LSB**) |
 | 17 m | 18106,0 | 18104,3 | 300 | Experimental |
 | 15 m | 21106,0 | 21104,3 | 300 | Experimental |
 | 12 m | 24926,0 | 24924,3 | 300 | Experimental |
@@ -41,6 +41,19 @@ el **centro** y el dial se calcula (`hf_aprs_dial_hz`).
   es el segundo. **17-10 m** son experimentales y con poco tráfico: dependen de la propagación
   y hay poca puerta de enlace escuchando.
 - Para los tonos **2100/2300**, resta 2200 Hz en vez de 1700 (p. ej. 30 m → dial 10147,1 kHz).
+
+### La trampa de 30 m (misma señal, dos diales)
+
+El mismo canal de 30 m se da de dos formas que **son la misma señal de RF**:
+- **Tradicional**: dial **10,151 MHz en LSB** — los tonos de 300 bd quedan por debajo del dial,
+  así que la RF real cae en 10,1492-10,1494 MHz, dentro de la banda.
+- **Moderna**: dial **10,1476 MHz en USB** — la misma señal, más cómoda para los equipos y
+  los módems de tarjeta de sonido que usan USB para datos.
+- **No** sintonices 10,151 en USB: pondría los tonos por encima del dial, fuera del borde de banda.
+
+**Robust Packet Radio (RPR)** (OFDM, el APRS HF moderno) va junto al canal de 300 bd:
+**10,1473 MHz USB** en 30 m, **7,0473 USB** en 40 m y **14,1033** en 20 m. El firmware de este
+ecosistema recibe **AFSK a 300 bd**, no RPR; estas frecuencias son informativas.
 
 ## Notas de operación (IARU Región 1 / España)
 

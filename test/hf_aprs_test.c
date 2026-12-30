@@ -28,6 +28,8 @@ int main(int argc, char **argv)
 	CHECK(c30 && c30->standard && c30->mode == HFA_USB && c30->baud == 300, "30m: standard USB 300 bd");
 	CHECK(c30 && hf_aprs_dial_hz(c30->centre_hz, HFA_TONE_LOW, HFA_TONE_HIGH, 1) == 10147600u, "30m default dial");
 	CHECK(by_band("20m") && by_band("20m")->standard, "20m standard");
+	CHECK(by_band("40m") && hf_aprs_dial_hz(by_band("40m")->centre_hz, HFA_TONE_LOW, HFA_TONE_HIGH, 1) == 7047600u, "40m dial 7.0476");
+	CHECK(by_band("20m") && hf_aprs_dial_hz(by_band("20m")->centre_hz, HFA_TONE_LOW, HFA_TONE_HIGH, 1) == 14099600u, "20m dial 14.0996");
 	CHECK(by_band("17m") && !by_band("17m")->standard, "17m experimental");
 	const hf_aprs_chan_t *fm = by_band("10m FM");
 	CHECK(fm && fm->mode == HFA_FM && fm->baud == 1200, "10m FM: 1200 bd FM");
