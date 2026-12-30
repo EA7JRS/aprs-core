@@ -22,6 +22,8 @@ test: | build
 	./build/geo_test
 	$(CC) $(CFLAGS) -DGEO_FMATH -o build/geo_fmath_test test/geo_test.c src/geo.c src/fmath.c -lm
 	./build/geo_fmath_test
+	$(CC) $(CFLAGS) -o build/hf_aprs_test test/hf_aprs_test.c src/hf_aprs.c
+	./build/hf_aprs_test vectors/hf_aprs.tsv
 # Con vigilancia de memoria y desbordamientos, y con char con y sin signo (las radios ARM y C-SKY lo tienen sin signo)
 seguro: | build
 	for c in signed unsigned; do \

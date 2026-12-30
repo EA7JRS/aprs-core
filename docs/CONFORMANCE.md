@@ -43,3 +43,16 @@ Desde diciembre de 2026 se emite en el **nivel 1** («max FEC», el que Dire Wol
 
 ## Arreglo de bits de AX.25
 `ax25.c` prueba a arreglar uno o dos bits de una trama con el CRC mal. Si el demodulador dice lo seguro que fue cada tono (`ax25_rx_bitq`), solo prueba los dudosos: un tono, o dos. Con bits sin calidad (`ax25_rx_bit`) prueba todos, uno o dos seguidos. En FSK (G3RUH) no se usa (`nofix`). Es el de WAVE-X+ 2.1.24; la RT-880G lo lleva en sus copias.
+
+## APRS en HF: plan de canales (`hf_aprs`)
+Tabla única de frecuencias de HF APRS y la relación dial↔centro↔tonos (`src/hf_aprs.*`, `vectors/hf_aprs.tsv`, [`docs/HF_APRS.md`](HF_APRS.md)). El centro de RF es fijo por banda; el dial = centro − media de los tonos (USB). 30 m (10.1476 USB) es el canal principal; 40/20 m establecidos; 17-10 m experimentales; 10 m FM 1200 bd. Nace aquí; se propaga a los equipos con RX/TX de HF.
+
+| Equipo | Estado |
+|---|---|
+| aprs-core | sí (tabla + vectores, fuente de verdad) |
+| RT-880G | pendiente: tiene RX de HF (SI4732); candidato a memorias y, más adelante, módem APRS 300 bd USB |
+| WAVE-X+ (DM-32) | pendiente (solo como memorias/referencia; su front-end es VHF/UHF, no recibe HF de forma útil) |
+| App Android / tracker LoRa+ | pendiente (referencia; posible decodificador por SDR) |
+| S.A.T.-APRS+ | pendiente (referencia; recepción por SDR/direwolf) |
+
+(Las frecuencias de 17-10 m son de uso común pero no están en la fuente europea autorizada: a verificar en el aire.)
