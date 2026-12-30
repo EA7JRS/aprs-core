@@ -10,6 +10,7 @@ Objetivo: que un mismo paquete/senal se decodifique **idéntico en todos los equ
 - **Filtros/DSP**: paso-banda CW + ZIN, notch adaptativo, reductor de ruido, blanker.
 - **CW**: manipulador iámbico A/B, vertical y con ACS; decodificador de Morse (5 a 40 WPM) y del ident de VOR / ILS.
 - **Geodesia**: distancia, rumbo, localizador, declinación WMM2025 y altura del Sol.
+- **APRS en HF** (`hf_aprs`): plan de canales de HF (40/30/20 m establecidos, 17-10 m experimentales, 10 m FM) y la relación dial↔centro↔tonos (el dial es el centro de RF menos la media del par de tonos en USB), con vectores de conformidad. Ver [`docs/HF_APRS.md`](docs/HF_APRS.md).
 
 Pendiente de traer: CAT (`rc_cat`, del rotor), S-meter y astronomía.
 
